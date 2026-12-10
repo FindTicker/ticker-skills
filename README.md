@@ -74,7 +74,7 @@ Choose the skills and apps in the installer, then add the Ticker MCP server in y
 
 ### ChatGPT
 
-Connect Ticker using the [ChatGPT setup guide](https://findticker.com/docs/mcp/chatgpt?utm_source=github&utm_medium=readme). Ticker's tools work through the connection; these skill files require a client that supports Agent Skills.
+Install the Ticker plugin from ChatGPT's [plugin directory](https://chatgpt.com/plugins): open Plugins, search for Ticker, select Install plugin and sign in. The plugin brings Ticker's tools and its own skills for ChatGPT, so there is nothing to copy from this repository. Every step is in the [ChatGPT setup guide](https://findticker.com/docs/mcp/chatgpt?utm_source=github&utm_medium=readme).
 
 [Connection and installation guides](https://findticker.com/docs/skills?utm_source=github&utm_medium=readme) cover the supported apps.
 
