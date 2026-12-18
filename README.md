@@ -21,11 +21,11 @@ Each skill is a folder with a `SKILL.md` in the [Agent Skills](https://agentskil
 | Max | `tour-dates` | Two dates of one tour side by side on Ticker: price, trend, supply and how each moves against the rest of the tour |
 | Max | `watch-event` | Watch an event on Ticker with the alert the user wants: star it, arm triggers at the right thresholds, say where alerts go |
 | Max | `cooling` | Cooling events on Ticker: median price falling, resale tickets growing, the primary market still holding most of the room |
-| Max | `hot-events` | Hot events on Ticker: median price rising, little left on the primary market, resale tickets falling |
+| Max | `rising-prices` | Rising prices on Ticker: events whose median resale price rose this week, with little left on the primary market and resale tickets falling |
 | Max | `resale-vs-face` | Resale vs face value on Ticker: how the lowest resale price of each event compares with face value on the primary market, above or below, as price context |
 | Max | `seat-map-moves` | Seat map moves on Ticker: primary seats taken by section for one event, and how that changed over the last day |
 | Max | `sold-through-and-rising` | Sold through and rising on Ticker: late demand, where the primary market has little left, resale listings are shrinking and the lowest resale price is climbing |
-| Ultra | `hot-and-concentrated` | Hot events on Ticker with seller concentration: the hot-events screen, then each event's seller concentration |
+| Ultra | `rising-and-concentrated` | Rising prices on Ticker with seller concentration: the rising-prices screen, then each event's seller concentration |
 | Ultra | `market-sweep` | Market sweep on Ticker: the screens of the lower plans run over the whole market at once, and the events several screens flag, ranked |
 | Ultra | `performer-concentration` | Seller concentration across one act's upcoming dates on Ticker: how listed inventory is distributed among sellers on each date |
 | Ultra | `seller-concentration` | Seller concentration for one event on Ticker: how much of its resale inventory the largest sellers hold, shown anonymously, and how that moved |
@@ -34,10 +34,12 @@ Each skill is a folder with a `SKILL.md` in the [Agent Skills](https://agentskil
 
 ### Renamed skills
 
-Six skills have new names. The old names still work for existing installs and saved commands: each one is a short alias that runs the new skill, and your assistant will not pick an alias on its own.
+Eight skills have new names. The old names still work for existing installs and saved commands: each one is a short alias that runs the new skill, and your assistant will not pick an alias on its own.
 
 | Old name | New name |
 |---|---|
+| `hot-events` | `rising-prices` |
+| `hot-and-concentrated` | `rising-and-concentrated` |
 | `pre-purchase-check` | `event-check` |
 | `last-week-squeeze` | `final-week-demand` |
 | `primary-gone-and-rising` | `sold-through-and-rising` |
