@@ -1,6 +1,6 @@
 ---
 name: cooling
-description: "Cooling events on Ticker: median price falling, resale tickets growing, the primary market still holding most of the room. Use when the user asks what is cooling off or where resale prices fell while primary tickets remain available."
+description: "Cooling events on Ticker: lowest all-in price falling, resale tickets growing, the primary market still holding most of the room. Use when the user asks what is cooling off or where resale prices fell while primary tickets remain available."
 ---
 
 # Cooling
@@ -9,7 +9,7 @@ description: "Cooling events on Ticker: median price falling, resale tickets gro
 
 **Usual cost:** 1 request (one screener run). `list_screen_columns` is free.
 
-Events where the median resale price fell this week, more resale tickets came on sale, and the primary market still has more than half the room to sell. Use the screen to compare falling resale prices with listed inventory and primary availability. It does not predict future prices.
+Events where the lowest all-in resale price (the cheapest ticket, fees included: what a buyer pays to get in) fell this week, more resale tickets came on sale, and the primary market still has more than half the room to sell. Use the screen to compare falling resale prices with listed inventory and primary availability. It does not predict future prices.
 
 ## Parameters
 
@@ -20,7 +20,7 @@ Every threshold of this skill is in this table.
 | city | every city | city names; a metro takes all its cities (New York is also Brooklyn, Flushing, Elmont, Newark) | `{"col": "v.city", "op": "in", "val": [<cities>]}` |
 | category | every category | a league or genre id (list below), or an act or team name | `{"col": "e.sub_category_id", "op": "in", "val": [<ids>]}`, or `{"col": "p.name", "op": "contains", "val": "<name>"}` |
 | days to event | 0 to 365 | 0 to 365 | `{"col": "ea.days_to_event", "op": "between", "val": [<from>, <to>]}` |
-| median fall | 10% | 5 to 50% | `{"col": "ea.median_price_pct_7d", "op": "between", "val": [-90, -<median fall>]}` |
+| price fall | 10% | 5 to 50% | `{"col": "ea.lowest_aip_price_pct_7d", "op": "between", "val": [-90, -<price fall>]}` |
 | primary remaining over | 50% | 20 to 90% | `{"col": "ea.tm_percent_remaining", "op": "between", "val": [<primary remaining over>, 100]}` |
 | rows | 20 | 5 to 50 | `limit` |
 
@@ -34,7 +34,7 @@ Fixed leaves, always in the screen:
 | Priced as of, within a day | `{"col": "ea.last_price_snapshot_date", "op": ">=", "val": {"days_ago": 1}}` |
 | Primary read, within 2 days | `{"col": "ea.tm_asof_at", "op": ">=", "val": {"days_ago": 2}}` |
 
-Sort: Median %Δ7d, steepest fall first: `{"col": "ea.median_price_pct_7d", "dir": "asc"}`.
+Sort: Lowest all-in %Δ7d, steepest fall first: `{"col": "ea.lowest_aip_price_pct_7d", "dir": "asc"}`.
 
 ## Steps
 
@@ -51,9 +51,9 @@ Sort: Median %Δ7d, steepest fall first: `{"col": "ea.median_price_pct_7d", "dir
 3. **Run the screen** with `screen_events`:
    ```json
    {"predicate": {"all": [<every leaf>]},
-    "sort": {"col": "ea.median_price_pct_7d", "dir": "asc"},
-    "columns": ["e.event_name", "e.local_date", "v.city", "ea.median_price_current",
-                "ea.median_price_pct_7d", "ea.lowest_price_current", "ea.tm_percent_remaining",
+    "sort": {"col": "ea.lowest_aip_price_pct_7d", "dir": "asc"},
+    "columns": ["e.event_name", "e.local_date", "v.city", "ea.lowest_aip_price_current",
+                "ea.lowest_aip_price_pct_7d", "ea.median_price_current", "ea.tm_percent_remaining",
                 "ea.tickets_current", "ea.tickets_delta_7d", "ea.last_price_snapshot_date",
                 "ea.tm_asof_at"],
     "count": true, "diagnostics": true, "limit": <rows>}
@@ -64,13 +64,14 @@ Sort: Median %Δ7d, steepest fall first: `{"col": "ea.median_price_pct_7d", "dir
 4. **Read the counts.** `diagnostics.root.passed` is how many events match (`total` stops at 1,000). In `diagnostics.legs`, the leg on `ea.tm_asof_at` has `passed`: how many events had a fresh primary reading, so how many this screen could look at. Primary data covers only part of the events; say so with that number. If `diagnostics.status` is `unavailable`, call the same screen once more with `"limit": 1`, `"columns": ["e.event_name"]` and `"diagnostics": true`. If it is unavailable again, give `total` ("1,000 or more" when `countCapped` is true) and say the coverage count was not available on this run.
    Done when you hold the match count and the primary coverage count.
 
-5. **Report.** First line, the values used: "Values: city every city, category every category, days to event 0 to 365, median fall 10%, primary remaining over 50%, rows 20." Then one sentence names the screen in the app's words, with the values used: "Median %Δ7d down more than 10%, Tickets Δ7d up, Primary remaining over 50%". Then the counts ("230 events match, of 21,645 with a fresh primary reading"), then a table of the rows: event (linked), date, city, Median, Median %Δ7d, Lowest, Primary remaining, Tickets, Tickets Δ7d. Close with the time of the numbers: resale priced on the `last_price_snapshot_date` values, primary read between the earliest and the latest `tm_asof_at` on the page.
+5. **Report.** First line, the values used: "Values: city every city, category every category, days to event 0 to 365, price fall 10%, primary remaining over 50%, rows 20." Then one sentence names the screen in the app's words, with the values used: "Lowest all-in %Δ7d down more than 10%, Tickets Δ7d up, Primary remaining over 50%". Then the counts ("230 events match, of 21,645 with a fresh primary reading"), then a table of the rows: event (linked), date, city, Lowest all-in, Lowest all-in %Δ7d, Median, Primary remaining, Tickets, Tickets Δ7d. Close with the time of the numbers: resale priced on the `last_price_snapshot_date` values, primary read between the earliest and the latest `tm_asof_at` on the page.
    Done when every row is in the table and the answer says when each side was read.
 
 ## Reporting rules
 
 - Quote each stamp as the tool gave it. Give the stamp, not an age: you do not know the current time.
 - Link each event with the `event_url` on its row; never search again to find it.
+- Falling prices means the lowest all-in price fell: the price a buyer pays for the cheapest ticket. The median can move the other way when the mix of listings changes; never call an event falling from the median alone.
 - Say the primary market and resale. Describe numbers by market (primary market or resale), not by source code, and do not guess provider names.
 - A fall steeper than 90% in a week is a data break, and Primary remaining above 100 is a wrong capacity figure: the leaves leave both out.
 - Never write "sold", "unsold" or "tickets sold": say "Primary remaining 64%".
@@ -81,4 +82,4 @@ Sort: Median %Δ7d, steepest fall first: `{"col": "ea.median_price_pct_7d", "dir
 
 User: "Which concerts have falling resale prices and more than 60 percent primary availability?"
 
-`list_screen_columns` shows the primary columns open. One screen. Answer: "Values: city every city, category concerts (14, 15, 17, 18, 20, 52, 74), days to event 0 to 365, median fall 10%, primary remaining over 60%, rows 20. Median %Δ7d down more than 10%, Tickets Δ7d up, Primary remaining over 60%: 58 events match, of 21,600 with a fresh primary reading." Then the rows, then "Resale priced 2026-09-29; primary read 2026-09-28 06:10 to 2026-09-29 21:40 UTC."
+`list_screen_columns` shows the primary columns open. One screen. Answer: "Values: city every city, category concerts (14, 15, 17, 18, 20, 52, 74), days to event 0 to 365, price fall 10%, primary remaining over 60%, rows 20. Lowest all-in %Δ7d down more than 10%, Tickets Δ7d up, Primary remaining over 60%: 58 events match, of 21,600 with a fresh primary reading." Then the rows, then "Resale priced 2026-09-29; primary read 2026-09-28 06:10 to 2026-09-29 21:40 UTC."
