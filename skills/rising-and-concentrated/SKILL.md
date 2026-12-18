@@ -9,13 +9,13 @@ description: "Rising prices on Ticker with seller concentration: the rising-pric
 
 **Usual cost:** up to 9 requests: the plan check, one screener run, one concentration read per event checked.
 
-The rising-prices screen (median rising, little left on the primary market, resale tickets falling), and for each of its top events, how concentrated the resale inventory is. Report concentration alongside price and inventory changes. These readings do not establish price control, withheld supply or the cause of a price move.
+The rising-prices screen (lowest all-in price rising, little left on the primary market, resale tickets falling), and for each of its top events, how concentrated the resale inventory is. Report concentration alongside price and inventory changes. These readings do not establish price control, withheld supply or the cause of a price move.
 
 ## Parameters
 
 | Parameter | Default | Range | Sets |
 |---|---|---|---|
-| city, category, days to event, median rise, primary remaining under | the defaults of `rising-prices` | the ranges of `rising-prices` | the rising-prices screen |
+| city, category, days to event, price rise, primary remaining under | the defaults of `rising-prices` | the ranges of `rising-prices` | the rising-prices screen |
 | events checked | 6 | 3 to 7 | how many top events get a concentration read |
 | dominated at | 50% | 30 to 90% | the largest seller's share used to flag concentration |
 
@@ -37,7 +37,7 @@ The rising-prices screen (median rising, little left on the primary market, resa
 4. **Read each event** with `get_event_sellers` `{"event_id": "<id>"}`, one call per event. A null `concentration` means that event has no reading.
    Done when every checked event has a reading or "no reading".
 
-5. **Report.** First line, the values used: "Values: <the rising-prices values>, events checked 6, dominated at 50%." Then the rising-prices counts, then one table: event (linked), Median %Δ7d, Primary remaining, Tickets Δ7d, sellers, largest seller's share, band, coverage. Mark "concentrated" each event whose `top1_share` is at or over "dominated at". Close with the time of the numbers: resale priced, primary read, and the concentration `as_of` range.
+5. **Report.** First line, the values used: "Values: <the rising-prices values>, events checked 6, dominated at 50%." Then the rising-prices counts, then one table: event (linked), Lowest all-in %Δ7d, Primary remaining, Tickets Δ7d, sellers, largest seller's share, band, coverage. Mark "concentrated" each event whose `top1_share` is at or over "dominated at". Close with the time of the numbers: resale priced, primary read, and the concentration `as_of` range.
    Done when every checked event is in the table.
 
 ## Reporting rules
@@ -54,4 +54,4 @@ The rising-prices screen (median rising, little left on the primary market, resa
 
 User: "Which events with rising prices have concentrated resale listings?"
 
-`list_views` shows a cap of 500; the rising-prices screen returns 230 matches; six concentration reads. Answer: "Values: city every city, category every category, days to event 0 to 365, median rise 10%, primary remaining under 10%, events checked 6, dominated at 50%." Then the table with two events above the concentration threshold.
+`list_views` shows a cap of 500; the rising-prices screen returns 230 matches; six concentration reads. Answer: "Values: city every city, category every category, days to event 0 to 365, price rise 10%, primary remaining under 10%, events checked 6, dominated at 50%." Then the table with two events above the concentration threshold.

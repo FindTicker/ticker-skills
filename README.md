@@ -21,7 +21,7 @@ Each skill is a folder with a `SKILL.md` in the [Agent Skills](https://agentskil
 | Max | `tour-dates` | Two dates of one tour side by side on Ticker: price, trend, supply and how each moves against the rest of the tour |
 | Max | `watch-event` | Watch an event on Ticker with the alert the user wants: star it, arm triggers at the right thresholds, say where alerts go |
 | Max | `cooling` | Cooling events on Ticker: median price falling, resale tickets growing, the primary market still holding most of the room |
-| Max | `rising-prices` | Rising prices on Ticker: events whose median resale price rose this week, with little left on the primary market and resale tickets falling |
+| Max | `rising-prices` | Rising prices on Ticker: events whose lowest all-in resale price rose this week, with little left on the primary market and resale tickets falling |
 | Max | `resale-vs-face` | Resale vs face value on Ticker: how the lowest resale price of each event compares with face value on the primary market, above or below, as price context |
 | Max | `seat-map-moves` | Seat map moves on Ticker: primary seats taken by section for one event, and how that changed over the last day |
 | Max | `sold-through-and-rising` | Sold through and rising on Ticker: late demand, where the primary market has little left, resale listings are shrinking and the lowest resale price is climbing |
