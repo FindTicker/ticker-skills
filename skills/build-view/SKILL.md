@@ -20,7 +20,7 @@ A View is a saved screen that runs on a schedule. A Match is one event entering 
 | cap per run | 25 | 1 to 100 | `max_firings_per_eval` |
 | name | the screen's name | up to 120 characters | `name` |
 
-Read the values from the user's words ("hot events in Boston", "once a day", "don't email me yet", "call it Boston heat"); keep the default for the rest. A value outside its range: do not write; say the range and ask for a value inside it. The first line of the answer says the values used.
+Read the values from the user's words ("rising prices in Boston", "once a day", "don't email me yet", "call it Boston heat"); keep the default for the rest. A value outside its range: do not write; say the range and ask for a value inside it. The first line of the answer says the values used.
 
 ## Steps
 
@@ -71,6 +71,6 @@ Read the values from the user's words ("hot events in Boston", "once a day", "do
 
 ## Example
 
-User: "Save the hot-events screen as an alert, once a day is enough."
+User: "Save the rising-prices screen as an alert, once a day is enough."
 
-`list_views` shows 8 of 100 Views and no twin; the `hot-events` table gives five leaves; `list_screen_columns` shows the primary columns open; the test holds 230 events today (priced 2026-09-29); `create_view` with `notification_mode: "digest"`; the preview shows 0 so far. Answer: "Saved 'Hot events'. It holds 230 events today. You will get the daily email with the events that newly enter it."
+`list_views` shows 8 of 100 Views and no twin; the `rising-prices` table gives five leaves; `list_screen_columns` shows the primary columns open; the test holds 230 events today (priced 2026-09-29); `create_view` with `notification_mode: "digest"`; the preview shows 0 so far. Answer: "Saved 'Rising prices'. It holds 230 events today. You will get the daily email with the events that newly enter it."

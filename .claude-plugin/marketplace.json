@@ -10,7 +10,7 @@
       "name": "ticker",
       "source": "./",
       "description": "Research events, follow ticket prices and demand, and read the resale market with Ticker. Tool access follows your account plan.",
-      "version": "0.5.1",
+      "version": "0.6.0",
       "homepage": "https://findticker.com",
       "skills": [
         "./skills/city-under-price",
@@ -26,11 +26,11 @@
         "./skills/tour-dates",
         "./skills/watch-event",
         "./skills/cooling",
-        "./skills/hot-events",
+        "./skills/rising-prices",
         "./skills/resale-vs-face",
         "./skills/seat-map-moves",
         "./skills/sold-through-and-rising",
-        "./skills/hot-and-concentrated",
+        "./skills/rising-and-concentrated",
         "./skills/market-sweep",
         "./skills/performer-concentration",
         "./skills/seller-concentration",
@@ -41,7 +41,9 @@
         "./skills/primary-gone-and-rising",
         "./skills/resale-above-primary",
         "./skills/resale-below-primary",
-        "./skills/who-holds-the-inventory"
+        "./skills/who-holds-the-inventory",
+        "./skills/hot-events",
+        "./skills/hot-and-concentrated"
       ],
       "mcpServers": {
         "ticker": {
