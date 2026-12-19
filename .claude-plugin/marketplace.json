@@ -10,7 +10,7 @@
       "name": "ticker",
       "source": "./",
       "description": "Research events, follow ticket prices and demand, and read the resale market with Ticker. Tool access follows your account plan.",
-      "version": "0.6.1",
+      "version": "0.6.2",
       "homepage": "https://findticker.com",
       "skills": [
         "./skills/city-under-price",

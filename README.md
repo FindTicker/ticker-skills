@@ -12,7 +12,7 @@ Each skill is a folder with a `SKILL.md` in the [Agent Skills](https://agentskil
 | Free | `event-check` | Event check on Ticker: one event's price trend, its sections and the market around it, with resale vs face value on Max |
 | Free | `final-week-demand` | Final-week demand on Ticker: events in their last week where resale listings are being absorbed and the lowest price is rising |
 | Free | `numbers` | Understand Ticker's readings: price bases, observation times, and what taken, absorbed and Gone mean |
-| Free | `price-drop` | Price-drop screen on Ticker: events whose median price fell over the week while resale tickets pile up |
+| Free | `price-drop` | Price-drop screen on Ticker: events whose lowest all-in price fell over the week while resale tickets pile up |
 | Free | `sale-calendar` | On-sale and presale calendar on Ticker for one city or one act: the upcoming on-sale and presale dates in the coming days |
 | Max | `build-view` | Build a saved View on Ticker that alerts when events enter a screen, tested on today's market, at the right cadence |
 | Max | `interest-rising` | Interest rising on Ticker: events where shopper attention grew over the week and again today |
@@ -20,7 +20,7 @@ Each skill is a folder with a `SKILL.md` in the [Agent Skills](https://agentskil
 | Max | `todays-moves` | Today's moves on Ticker: which events entered your saved Views and which watched events fired, since a time you pick |
 | Max | `tour-dates` | Two dates of one tour side by side on Ticker: price, trend, supply and how each moves against the rest of the tour |
 | Max | `watch-event` | Watch an event on Ticker with the alert the user wants: star it, arm triggers at the right thresholds, say where alerts go |
-| Max | `cooling` | Cooling events on Ticker: median price falling, resale tickets growing, the primary market still holding most of the room |
+| Max | `cooling` | Cooling events on Ticker: lowest all-in price falling, resale tickets growing, the primary market still holding most of the room |
 | Max | `rising-prices` | Rising prices on Ticker: events whose lowest all-in resale price rose this week, with little left on the primary market and resale tickets falling |
 | Max | `resale-vs-face` | Resale vs face value on Ticker: how the lowest resale price of each event compares with face value on the primary market, above or below, as price context |
 | Max | `seat-map-moves` | Seat map moves on Ticker: primary seats taken by section for one event, and how that changed over the last day |
